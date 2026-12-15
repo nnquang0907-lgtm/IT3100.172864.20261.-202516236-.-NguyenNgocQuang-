@@ -3,6 +3,83 @@
   "configurations": [
     {
       "type": "java",
+      "name": "NoGarbage",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.garbage.NoGarbage",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "GarbageCreator",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.garbage.GarbageCreator",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "ConcatenationInLoops",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.garbage.ConcatenationInLoops",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "StoreTest",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.test.store.StoreTest",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "CartTest",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.test.cart.CartTest",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "TestingPassingParameter",
+      "request": "launch",
+      "mainClass": "Lab04.AimsProject.src.TestingPassingParameter",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "Test",
+      "request": "launch",
+      "mainClass": "project.Test",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "MediaDiscount",
+      "request": "launch",
+      "mainClass": "Lab01.MediaDiscount",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "HelloWorld",
+      "request": "launch",
+      "mainClass": "Lab01.HelloWorld",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "DeclareVariables",
+      "request": "launch",
+      "mainClass": "Lab01.DeclareVariables",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "FirstDegreeEquation",
+      "request": "launch",
+      "mainClass": "Lab01.FirstDegreeEquation",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
       "name": "TestingPassingParameter",
       "request": "launch",
       "mainClass": "Lab04.AimsProject.src.TestingPassingParameter",
