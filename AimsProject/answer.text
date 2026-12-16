@@ -16,3 +16,46 @@ The parameter dvd holds a copy of the reference pointing to the same object in m
 Calling dvd.setTitle() directly mutates the state of that underlying object.
 
 -Lab05:
+Section 14 - Constructors of whole classes and parent classes
+
+Aggregates:
+Cart aggregates Media (itemsOrdered).
+Store aggregates Media (itemsInStore).
+CompactDisc aggregates Track (tracks).
+Do the whole-class constructors initialize their parts? Yes, but only as empty lists. Each class creates its own ArrayList in the field declaration, so the list is never null. The parts are added later with addMedia() or addTrack().
+Parent and child constructors: Media and Disc set their own private fields. Book, Disc, DigitalVideoDisc and CompactDisc call them with super(...). The setters no longer needed (setCategory, setCost, setDirector) were removed.
+
+Section 15 - Unique item in a list
+
+If obj is not a Media, instanceof is false and equals() returns false. Without this check, the cast (Media) obj would throw ClassCastException. It also handles null, since null instanceof Media is false.
+
+Section 16 - Polymorphism with toString() (see hust.soict.cs.test.media.PolymorphismTest)
+
+The list is declared as List<Media>, but each element prints in its own format ("CD - ..." with tracks, "DVD - ...", "Book - ..."). The compiler only checks that Media has toString(). At run time, Java calls the toString() of the object's actual class (dynamic binding), so m.toString() behaves differently per object with no if/else on the type.
+
+Section 17 - Sort media in the cart with Comparable
+
+Which class implements Comparable? Media: public abstract class Media implements Comparable<Media>. Book, DigitalVideoDisc and CompactDisc inherit it.
+compareTo() for title, then cost (higher cost first):
+java
+public int compareTo(Media other) {
+    int byTitle = this.title.compareToIgnoreCase(other.title);
+    if (byTitle != 0) return byTitle;
+    return Float.compare(other.cost, this.cost);
+}
+
+For cost then title, swap the order of the two comparisons.
+
+Two ordering rules with Comparable? No. A class has only one compareTo(), so only one natural ordering. For a second ordering we need Comparator.
+DVDs ordered by title, then decreasing length, then cost: override compareTo() in DigitalVideoDisc.
+java
+@Override
+public int compareTo(Media other) {
+    if (!(other instanceof DigitalVideoDisc)) return super.compareTo(other);
+    DigitalVideoDisc dvd = (DigitalVideoDisc) other;
+    int byTitle = getTitle().compareToIgnoreCase(dvd.getTitle());
+    if (byTitle != 0) return byTitle;
+    int byLength = Integer.compare(dvd.getLength(), getLength());
+    if (byLength != 0) return byLength;
+    return Float.compare(dvd.getCost(), getCost());
+}
