@@ -3,6 +3,48 @@
   "configurations": [
     {
       "type": "java",
+      "name": "AddBookScreen",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.aims.screen.manager.AddBookScreen",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "AddMediaScreen",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.aims.screen.manager.AddMediaScreen",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "StoreManagerScreen",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.aims.screen.manager.StoreManagerScreen",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "NumberGrid",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.swing.NumberGrid",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "SwingAccumulator",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.swing.SwingAccumulator",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "AWTAccumulator",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.swing.AWTAccumulator",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
       "name": "NoGarbage",
       "request": "launch",
       "mainClass": "hust.soict.cs.garbage.NoGarbage",
