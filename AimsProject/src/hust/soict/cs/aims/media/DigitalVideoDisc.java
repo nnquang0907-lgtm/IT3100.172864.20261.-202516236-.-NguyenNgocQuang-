@@ -1,5 +1,7 @@
 package hust.soict.cs.aims.media;
 
+import hust.soict.cs.aims.exception.PlayerException;
+
 public class DigitalVideoDisc extends Disc implements Playable {
 
     public DigitalVideoDisc(String title) {
@@ -25,12 +27,13 @@ public class DigitalVideoDisc extends Disc implements Playable {
     }
 
     @Override
-    public void play() {
-        if (getLength() <= 0) {
-            System.out.println("The DVD " + getTitle() + " cannot be played (length: " + getLength() + ")");
-            return;
+    public void play() throws PlayerException {
+        if (this.getLength() > 0) {
+            System.out.println("Playing DVD: " + this.getTitle());
+            System.out.println("DVD length: " + this.getLength());
+        } else {
+            System.err.println("ERROR: DVD length is non-positive!");
+            throw new PlayerException("ERROR: DVD length is non-positive!");
         }
-        System.out.println("Playing DVD: " + getTitle());
-        System.out.println("DVD length: " + getLength());
     }
 }

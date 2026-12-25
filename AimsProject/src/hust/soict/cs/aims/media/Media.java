@@ -3,7 +3,7 @@ package hust.soict.cs.aims.media;
 import java.util.Comparator;
 import java.util.Objects;
 
-public abstract class Media {
+public abstract class Media implements Comparable<Media> {
     public static final Comparator<Media> COMPARE_BY_TITLE_COST = new MediaComparatorByTitleCost();
     public static final Comparator<Media> COMPARE_BY_COST_TITLE = new MediaComparatorByCostTitle();
 
@@ -56,13 +56,35 @@ public abstract class Media {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (!(obj instanceof Media)) return false;
+        if (obj == null || !(obj instanceof Media)) return false;
         Media other = (Media) obj;
-        return Objects.equals(this.title, other.title);
+        return Objects.equals(this.title, other.title)
+                && Float.compare(this.cost, other.cost) == 0;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(title);
+        return Objects.hash(title, cost);
+    }
+
+    @Override
+    public int compareTo(Media other) {
+        if (other == null) {
+            throw new NullPointerException("Cannot compare Media with null");
+        }
+        int titleComparison;
+        if (this.title == null && other.title == null) {
+            titleComparison = 0;
+        } else if (this.title == null) {
+            titleComparison = -1;
+        } else if (other.title == null) {
+            titleComparison = 1;
+        } else {
+            titleComparison = this.title.compareTo(other.title);
+        }
+        if (titleComparison != 0) {
+            return titleComparison;
+        }
+        return Float.compare(this.cost, other.cost);
     }
 }

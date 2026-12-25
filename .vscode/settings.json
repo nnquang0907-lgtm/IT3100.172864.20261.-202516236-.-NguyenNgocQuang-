@@ -54,5 +54,10 @@
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx8G -Xms100m -Xlog:disable",
-  "java.project.sourcePaths": ["AimsProject/src", "OtherProject", "GUIProject"]
+  "java.project.sourcePaths": ["AimsProject/src", "OtherProject", "GUIProject"],
+  "java.project.referencedLibraries": [
+    "lib/**/*.jar",
+    "/home/quangbeos/dowload_app/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/*.jar"
+  ],
+  "java.debug.settings.vmArgs": "--module-path /home/quangbeos/dowload_app/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib --add-modules javafx.controls,javafx.fxml"
 }
