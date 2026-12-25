@@ -2,6 +2,8 @@ package hust.soict.cs.aims.media;
 
 import java.util.Objects;
 
+import hust.soict.cs.aims.exception.PlayerException;
+
 public class Track implements Playable {
     private String title;
     private int length;
@@ -20,13 +22,14 @@ public class Track implements Playable {
     }
 
     @Override
-    public void play() {
-        if (length <= 0) {
-            System.out.println("The track " + this.getTitle() + " cannot be played (length: " + this.getLength() + ")");
-            return;
+    public void play() throws PlayerException {
+        if (this.getLength() > 0) {
+            System.out.println("Playing track: " + this.getTitle());
+            System.out.println("Track length: " + this.getLength());
+        } else {
+            System.err.println("ERROR: Track length is non-positive!");
+            throw new PlayerException("ERROR: Track length is non-positive!");
         }
-        System.out.println("Playing track: " + this.getTitle());
-        System.out.println("Track length: " + this.getLength());
     }
 
     @Override

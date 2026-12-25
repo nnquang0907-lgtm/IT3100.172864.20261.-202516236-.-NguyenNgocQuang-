@@ -3,6 +3,8 @@ package hust.soict.cs.aims.media;
 import java.util.ArrayList;
 import java.util.List;
 
+import hust.soict.cs.aims.exception.PlayerException;
+
 public class CompactDisc extends Disc implements Playable {
     private String artist;
     private List<Track> tracks = new ArrayList<Track>();
@@ -43,22 +45,20 @@ public class CompactDisc extends Disc implements Playable {
     }
 
     @Override
-    public void play() {
-        if (tracks.isEmpty()) {
-            System.out.println("The CD " + getTitle() + " cannot be played (it has no tracks)");
-            return;
-        }
-        for (Track track : tracks) {
-            if (track.getLength() <= 0) {
-                System.out.println("The CD " + getTitle() + " cannot be played because of the track "
-                        + track.getTitle() + " (length: " + track.getLength() + ")");
-                return;
+    public void play() throws PlayerException {
+        if (this.getLength() > 0) {
+            System.out.println("Playing CD: " + this.getTitle());
+            System.out.println("CD length: " + this.getLength());
+            for (Track nextTrack : tracks) {
+                try {
+                    nextTrack.play();
+                } catch (PlayerException e) {
+                    throw e;
+                }
             }
-        }
-        System.out.println("Playing CD: " + getTitle());
-        System.out.println("CD length: " + getLength());
-        for (Track track : tracks) {
-            track.play();
+        } else {
+            System.err.println("ERROR: CD length is non-positive!");
+            throw new PlayerException("ERROR: CD length is non-positive!");
         }
     }
 

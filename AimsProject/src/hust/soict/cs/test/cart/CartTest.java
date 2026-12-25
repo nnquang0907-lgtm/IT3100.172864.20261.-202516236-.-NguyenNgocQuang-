@@ -1,6 +1,7 @@
 package hust.soict.cs.test.cart;
 
 import hust.soict.cs.aims.cart.Cart;
+import hust.soict.cs.aims.exception.LimitExceededException;
 import hust.soict.cs.aims.media.Book;
 import hust.soict.cs.aims.media.DigitalVideoDisc;
 
@@ -14,9 +15,13 @@ public class CartTest {
         DigitalVideoDisc dvd2 = new DigitalVideoDisc("Star Wars", "Science Fiction", "George Lucas", 87, 24.95f);
         DigitalVideoDisc dvd3 = new DigitalVideoDisc("Aladin", "Animation", 18.99f);
         Book book = new Book("King Lear", "Drama", 19.95f);
-        cart.addMedia(dvd1);
-        cart.addMedia(dvd2, dvd3, book);
-        cart.addMedia(new DigitalVideoDisc("Aladin")); // same title: rejected
+        try {
+            cart.addMedia(dvd1);
+            cart.addMedia(dvd2, dvd3, book);
+            cart.addMedia(new DigitalVideoDisc("Aladin")); // same title: rejected
+        } catch (LimitExceededException e) {
+            System.err.println(e.getMessage());
+        }
 
         //Test the print method
         cart.print();

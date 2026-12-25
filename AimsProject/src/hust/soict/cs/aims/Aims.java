@@ -2,7 +2,11 @@ package hust.soict.cs.aims;
 
 import java.util.Scanner;
 
+import javax.swing.JOptionPane;
+
 import hust.soict.cs.aims.cart.Cart;
+import hust.soict.cs.aims.exception.LimitExceededException;
+import hust.soict.cs.aims.exception.PlayerException;
 import hust.soict.cs.aims.media.Book;
 import hust.soict.cs.aims.media.CompactDisc;
 import hust.soict.cs.aims.media.DigitalVideoDisc;
@@ -232,15 +236,27 @@ public class Aims {
     }
 
     private static void addToCart(Media media) {
-        boolean added = cart.addMedia(media);
-        if (added && media instanceof DigitalVideoDisc) {
-            System.out.println("Number of DVDs in the cart: " + cart.countDVDs());
+        try {
+            boolean added = cart.addMedia(media);
+            if (added && media instanceof DigitalVideoDisc) {
+                System.out.println("Number of DVDs in the cart: " + cart.countDVDs());
+            }
+        } catch (LimitExceededException e) {
+            System.err.println(e.getMessage());
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Cart Limit Exceeded", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private static void play(Media media) {
         if (media instanceof Playable) {
-            ((Playable) media).play();
+            try {
+                ((Playable) media).play();
+            } catch (PlayerException e) {
+                System.err.println(e.getMessage());
+                System.err.println(e.toString());
+                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, e.getMessage(), "Illegal Media Length", JOptionPane.ERROR_MESSAGE);
+            }
         } else {
             System.out.println(media.getTitle() + " cannot be played, only CDs and DVDs can");
         }

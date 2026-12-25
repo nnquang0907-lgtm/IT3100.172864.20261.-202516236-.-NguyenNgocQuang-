@@ -3,6 +3,20 @@
   "configurations": [
     {
       "type": "java",
+      "name": "TestViewStoreScreen",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.test.screen.customer.store.TestViewStoreScreen",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
+      "name": "Painter",
+      "request": "launch",
+      "mainClass": "hust.soict.cs.javafx.Painter",
+      "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_fabfd0c6"
+    },
+    {
+      "type": "java",
       "name": "AddBookScreen",
       "request": "launch",
       "mainClass": "hust.soict.cs.aims.screen.manager.AddBookScreen",
@@ -268,23 +282,11 @@
       "projectName": "IT3100.172864.20261.-202516236-.-NguyenNgocQuang-_1d0e197e"
     },
     {
-      "name": "C/C++ Runner: Debug Session",
-      "type": "cppdbg",
+      "type": "java",
+      "name": "Run JavaFX",
       "request": "launch",
-      "args": [],
-      "stopAtEntry": false,
-      "externalConsole": true,
-      "cwd": "d:/OOP/IT3100.172864.20261.-202516236-.-NguyenNgocQuang-",
-      "program": "d:/OOP/IT3100.172864.20261.-202516236-.-NguyenNgocQuang-/build/Debug/outDebug",
-      "MIMode": "gdb",
-      "miDebuggerPath": "gdb",
-      "setupCommands": [
-        {
-          "description": "Enable pretty-printing for gdb",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ]
+      "mainClass": "${file}",
+      "vmArgs": "--module-path \"/home/quangbeos/dowload_app/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib\" --add-modules javafx.controls,javafx.fxml"
     }
   ]
 }
