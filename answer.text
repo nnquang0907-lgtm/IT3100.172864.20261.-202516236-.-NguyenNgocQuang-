@@ -59,3 +59,19 @@ public int compareTo(Media other) {
     if (byLength != 0) return byLength;
     return Float.compare(dvd.getCost(), getCost());
 }
+
+-Lab06:
+
+Section 1.3
+- Top-level containers: AWT uses Frame, Swing uses JFrame. In AWT we add components directly to the Frame. In Swing we add them to the content pane of the JFrame.
+- Component names: Swing adds "J" before the AWT name, for example Label/JLabel, TextField/JTextField, Button/JButton, Panel/JPanel.
+- Event handling: same in both, they use ActionListener and actionPerformed(). The listener code in the two accumulators is the same.
+- Appearance: AWT components are drawn by the OS, so they look different on each OS. Swing components are drawn by Java, so they look the same everywhere.
+
+Section 3.1.4
+MediaStore is a JPanel that shows one media in the store grid (title and cost). The Play button is only added if the media is Playable, so DVDs and CDs have it and Books do not.
+
+Section 3.2
+All screens use the same menu bar from StoreManagerScreen.createMenuBar(). Clicking a menu item closes the current window and opens the new one.
+AddItemToStoreScreen is the parent class with the title, category, cost fields and the Add button. AddBookToStoreScreen, AddCompactDiscToStoreScreen and AddDigitalVideoDiscToStoreScreen extend it and add their own fields.
+The Play button opens a JDialog that shows the title and length of the disc.

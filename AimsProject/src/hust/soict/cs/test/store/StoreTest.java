@@ -1,6 +1,6 @@
 package hust.soict.cs.test.store;
 
-import hust.soict.cs.aims.media.DigitalVideoDisc;
+import hust.soict.cs.aims.media.*;
 import hust.soict.cs.aims.store.Store;
 
 public class StoreTest {
@@ -12,6 +12,8 @@ public class StoreTest {
         store.addMedia(disc2);
         DigitalVideoDisc disc3 = new DigitalVideoDisc("Aladin", "Animation", 18.99f);
         store.addMedia(disc3);
+        Book book1 = new Book("Jujutsu Kaisen", "Manga", 10f);
+        store.addMedia(book1);
         store.print();
         store.removeMedia(disc2);
         store.print();

@@ -1,7 +1,6 @@
 package hust.soict.cs.aims.store;
 
 import java.util.ArrayList;
-
 import hust.soict.cs.aims.media.Media;
 
 public class Store {
@@ -29,12 +28,15 @@ public class Store {
         }
     }
 
-    // Finds the media with exactly this title (ignoring case), or null if there is none
     public Media findByTitle(String title) {
         for (Media media : itemsInStore) {
             if (media.getTitle().equalsIgnoreCase(title)) return media;
         }
         return null;
+    }
+
+    public ArrayList<Media> getItemsInStore(){
+        return itemsInStore;
     }
 
     public void print() {
